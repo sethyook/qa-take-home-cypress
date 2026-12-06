@@ -12,6 +12,14 @@ UI and API tests for the Customers app, written in Cypress and TypeScript. This 
 
 ## See it run
 
+Adding a customer (all fields, required fields only, and special characters):
+
+![Add Customer tests running](docs/media/add-customer.gif)
+
+Validation: an empty required field blocks the save, and a duplicate email is rejected. Notice the modal just stays open with no message. That's one of the bugs I found.
+
+![Add Customer validation tests running](docs/media/add-customer-validation.gif)
+
 Editing a customer:
 
 ![Edit Customer tests running](docs/media/edit-customer.gif)
