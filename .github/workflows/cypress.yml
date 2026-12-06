@@ -26,14 +26,23 @@ jobs:
       - name: Install app dependencies
         run: npm install --no-audit --no-fund
 
+      # Start the app (Vite + Express) in the background and wait until both respond.
+      # curl tries both IPv6 and IPv4, which matters because Vite listens on [::1] only.
+      - name: Start the app
+        run: |
+          nohup npm run dev > app.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:5173 > /dev/null && curl -sf http://localhost:3000/api/customers > /dev/null; then
+              echo "App is up"; exit 0
+            fi
+            sleep 1
+          done
+          echo "App did not start in 60s:"; cat app.log; exit 1
+
       - name: Run Cypress (full suite)
         uses: cypress-io/github-action@v6
         with:
           working-directory: tests
-          start: npm run dev --prefix ..
-          # Vite listens on the IPv6 loopback only ([::1]), so check that address directly.
-          wait-on: 'http://[::1]:5173, http://localhost:3000/api/customers'
-          wait-on-timeout: 60
           # The action runs `cypress run` itself (same as `npm test`), which lets it
           # publish a results table on the run's summary page for reviewers.
           publish-summary: true
