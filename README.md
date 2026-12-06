@@ -41,7 +41,7 @@ The ones I'd fix first:
 3. Email and zip code formats aren't checked, in the form or the API.
 4. If the customer list fails to load, the page shows an empty table and no error.
 
-All 9 are listed in [tests/README.md](tests/README.md#bugs-and-spec-differences), and each one has a skipped `BUG:` test that will pass once it's fixed.
+All 9 are listed in [tests/README.md](tests/README.md#bugs-and-spec-differences), and most have a skipped `BUG:` test that will pass once the bug is fixed.
 
 ## Running it yourself
 
