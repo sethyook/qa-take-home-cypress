@@ -40,8 +40,9 @@ The ones I'd fix first:
 2. `GET /api/customers/{id}` returns 404. The app serves it at `/api/customers/{id}/details` instead.
 3. Email and zip code formats aren't checked, in the form or the API.
 4. If the customer list fails to load, the page shows an empty table and no error.
+5. The app doesn't compile on Linux: `Button.tsx` imports `./button.css`, but the file is `Button.css`. I found this when CI first ran.
 
-All 9 are listed in [tests/README.md](tests/README.md#bugs-and-spec-differences), and most have a skipped `BUG:` test that will pass once the bug is fixed.
+All 10 are listed in [tests/README.md](tests/README.md#bugs-and-spec-differences), and most have a skipped `BUG:` test that will pass once the bug is fixed.
 
 ## Running it yourself
 
