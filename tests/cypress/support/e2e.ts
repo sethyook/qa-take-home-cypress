@@ -1,20 +1,18 @@
-// ***********************************************************
-// This example support/e2e.ts is processed and
-// loaded automatically before your test files.
-//
-// This is a great place to put global configuration and
-// behavior that modifies Cypress.
-//
-// You can change the location of this file or turn off
-// automatically serving support files with the
-// 'supportFile' configuration option.
-//
-// You can read more here:
-// https://on.cypress.io/configuration
-// ***********************************************************
+import { register as registerCypressGrep } from '@cypress/grep';
+import installLogsCollector from 'cypress-terminal-report/src/installLogsCollector';
+import 'cypress-mochawesome-reporter/register';
+import './commands';
 
-// Import commands.js using ES2015 syntax:
-import './commands'
+registerCypressGrep();
 
-// Alternatively you can use CommonJS syntax:
-// require('./commands')
+// Collect each test's Cypress commands, requests and browser console errors,
+// so a failure in CI shows the steps that led up to it (see cypress.config.ts).
+installLogsCollector({
+  collectTypes: ['cy:command', 'cy:request', 'cy:intercept', 'cy:log', 'cons:error', 'cons:warn'],
+});
+
+// The API keeps data in memory and every spec shares it. Clean up BEFORE each test
+// (Cypress's recommended pattern), so a crashed or aborted run can't break the next.
+beforeEach(() => {
+  cy.deleteTestCustomers();
+});

@@ -1,37 +1,34 @@
 /// <reference types="cypress" />
-// ***********************************************
-// This example commands.ts shows you how to
-// create various custom commands and overwrite
-// existing commands.
-//
-// For more comprehensive examples of custom
-// commands please read more here:
-// https://on.cypress.io/custom-commands
-// ***********************************************
-//
-//
-// -- This is a parent command --
-// Cypress.Commands.add('login', (email, password) => { ... })
-//
-//
-// -- This is a child command --
-// Cypress.Commands.add('drag', { prevSubject: 'element'}, (subject, options) => { ... })
-//
-//
-// -- This is a dual command --
-// Cypress.Commands.add('dismiss', { prevSubject: 'optional'}, (subject, options) => { ... })
-//
-//
-// -- This will overwrite an existing command --
-// Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
-//
-// declare global {
-//   namespace Cypress {
-//     interface Chainable {
-//       login(email: string, password: string): Chainable<void>
-//       drag(subject: string, options?: Partial<TypeOptions>): Chainable<Element>
-//       dismiss(subject: string, options?: Partial<TypeOptions>): Chainable<Element>
-//       visit(originalFn: CommandOriginalFn, url: string, options: Partial<VisitOptions>): Chainable<Element>
-//     }
-//   }
-// }
+import type { Customer, CustomerInput } from '../utils/customer';
+import { buildCustomer, TEST_EMAIL_DOMAIN } from '../utils/customerBuilder';
+import { customersApi } from '../utils/customersApi';
+
+// Custom commands are only for test data setup and teardown, done through the API.
+// UI actions live in the page object (utils/pages/customersPage.ts).
+
+declare global {
+  // eslint-disable-next-line @typescript-eslint/no-namespace
+  namespace Cypress {
+    interface Chainable {
+      /** Creates a customer through the API (fast setup) and yields the saved record. */
+      seedCustomer(overrides?: Partial<CustomerInput>): Chainable<Customer>;
+      /** Deletes every customer whose email uses the test domain. */
+      deleteTestCustomers(): Chainable<void>;
+    }
+  }
+}
+
+Cypress.Commands.add('seedCustomer', (overrides: Partial<CustomerInput> = {}) => {
+  return customersApi.create(buildCustomer(overrides)).then((response) => {
+    expect(response.status, 'seed customer via API').to.eq(201);
+    return response.body as Customer;
+  });
+});
+
+Cypress.Commands.add('deleteTestCustomers', () => {
+  customersApi.list().then(({ body }) => {
+    body
+      .filter((customer) => customer.email.endsWith(`@${TEST_EMAIL_DOMAIN}`))
+      .forEach((customer) => customersApi.remove(customer.id));
+  });
+});

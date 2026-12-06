@@ -1,11 +1,15 @@
 {
   "compilerOptions": {
-    "module": "commonjs",
+    "target": "es2020",
+    "lib": ["es2020", "dom"],
+    "module": "node16",
+    "moduleResolution": "node16",
+    "types": ["cypress", "node"],
+    "strict": true,
     "esModuleInterop": true,
-    "target": "es6",
-    "moduleResolution": "node",
-    "sourceMap": true,
-    "outDir": "dist"
+    "skipLibCheck": true,
+    "noEmit": true,
+    "sourceMap": true
   },
-  "lib": ["es2015"]
+  "include": ["cypress.config.ts", "cypress/**/*.ts"]
 }

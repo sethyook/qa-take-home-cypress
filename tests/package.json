@@ -1,19 +1,26 @@
 {
   "name": "qa-engineer-take-home-project",
   "version": "1.0.0",
-  "description": "A take-home project for QA Engineers",
-  "main": "index.js",
+  "description": "Cypress UI and API tests for the Customers page",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "cy:open": "cypress open --e2e",
+    "test": "cypress run",
+    "test:ui": "cypress run --spec \"cypress/main/ui/**/*.cy.ts\"",
+    "test:api": "cypress run --spec \"cypress/main/api/**/*.cy.ts\"",
+    "test:smoke": "cypress run --env grepTags=@smoke",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "dependencies": {
-    "mocha": "^10.7.0"
-  },
   "devDependencies": {
+    "@cypress/grep": "^5.1.0",
     "cypress": "^13.13.1",
+    "cypress-mochawesome-reporter": "^5.0.0",
+    "cypress-terminal-report": "^7.5.0",
+    "prettier": "^3.10.2",
     "typescript": "^5.5.4"
   }
 }
