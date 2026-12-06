@@ -14,22 +14,41 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: |
             package-lock.json
             tests/package-lock.json
 
+      # The app's package-lock.json (from the original repo) is out of sync with its
+      # package.json, so `npm ci` refuses it. Install the app with `npm install` instead;
+      # the test suite in tests/ still installs strictly from its own lockfile.
       - name: Install app dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
+
+      # Start the app (Vite + Express) in the background and wait until both respond.
+      # curl tries both IPv6 and IPv4, which matters because Vite listens on [::1] only.
+      # src/Button.tsx imports "./button.css" but the file is "Button.css". That works on
+      # macOS (case-insensitive) but not on Linux, so add a lowercase copy without
+      # changing the app's code. This is a finding in tests/README.md.
+      - name: Work around the Button.css filename case bug
+        run: cp src/Button.css src/button.css
+
+      - name: Start the app
+        run: |
+          nohup npm run dev > app.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:5173 > /dev/null && curl -sf http://localhost:3000/api/customers > /dev/null; then
+              echo "App is up"; exit 0
+            fi
+            sleep 1
+          done
+          echo "App did not start in 60s:"; cat app.log; exit 1
 
       - name: Run Cypress (full suite)
         uses: cypress-io/github-action@v6
         with:
           working-directory: tests
-          start: npm run dev --prefix ..
-          wait-on: 'http://localhost:5173, http://localhost:3000/api/customers'
-          wait-on-timeout: 60
           # The action runs `cypress run` itself (same as `npm test`), which lets it
           # publish a results table on the run's summary page for reviewers.
           publish-summary: true
