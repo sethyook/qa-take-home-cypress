@@ -14,7 +14,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: |
             package-lock.json
@@ -31,7 +31,8 @@ jobs:
         with:
           working-directory: tests
           start: npm run dev --prefix ..
-          wait-on: 'http://localhost:5173, http://localhost:3000/api/customers'
+          # Vite listens on the IPv6 loopback only ([::1]), so check that address directly.
+          wait-on: 'http://[::1]:5173, http://localhost:3000/api/customers'
           wait-on-timeout: 60
           # The action runs `cypress run` itself (same as `npm test`), which lets it
           # publish a results table on the run's summary page for reviewers.
