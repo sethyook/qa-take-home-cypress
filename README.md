@@ -4,6 +4,12 @@ UI and API tests for the Customers app, written in Cypress and TypeScript. This 
 
 **Latest run: 58 passing, 0 failing, 14 skipped on purpose.** The skipped tests cover bugs I found in the app and the Customer Information modal, which isn't built yet.
 
+## Where to look
+
+- [tests/README.md](tests/README.md) covers how to run the tests, how they're set up, a walkthrough of every test case, and the full list of bugs.
+- [tests/cypress/main/](tests/cypress/main/) has the specs: one API spec and four UI specs, plus the skipped spec for the pending modal.
+- [tests/cypress/utils/](tests/cypress/utils/) holds the page object, selectors, API client and test data builder.
+
 ## See it run
 
 Editing a customer:
@@ -25,12 +31,6 @@ These are recordings of the real headless run, slowed down so you can follow alo
 [docs/report/index.html](docs/report/index.html) is the full HTML report from the run above. It lists every test by spec, with its result and duration. GitHub shows the file's source rather than the page, so click **Download raw file** and open it in a browser.
 
 Each CI run also attaches a fresh copy of the report. Open the run from the **Actions** tab and download `cypress-html-report`.
-
-## Where to look
-
-- [tests/README.md](tests/README.md) covers how to run the tests, how they're set up, a walkthrough of every test case, and the full list of bugs.
-- [tests/cypress/main/](tests/cypress/main/) has the specs: one API spec and four UI specs, plus the skipped spec for the pending modal.
-- [tests/cypress/utils/](tests/cypress/utils/) holds the page object, selectors, API client and test data builder.
 
 ## Bugs I found
 
