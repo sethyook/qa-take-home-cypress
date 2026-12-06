@@ -20,8 +20,11 @@ jobs:
             package-lock.json
             tests/package-lock.json
 
+      # The app's package-lock.json (from the original repo) is out of sync with its
+      # package.json, so `npm ci` refuses it. Install the app with `npm install` instead;
+      # the test suite in tests/ still installs strictly from its own lockfile.
       - name: Install app dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Run Cypress (full suite)
         uses: cypress-io/github-action@v6

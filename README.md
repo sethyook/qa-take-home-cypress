@@ -2,7 +2,7 @@
 
 UI and API tests for the Customers app, written in Cypress and TypeScript. This is my submission for the QA Engineer take-home; the original brief is in [ASSIGNMENT.md](ASSIGNMENT.md).
 
-**Latest run: 58 passing, 0 failing, 14 skipped on purpose.** The skipped tests cover 8 bugs I found in the app and the Customer Information modal, which isn't built yet.
+**Latest run: 58 passing, 0 failing, 14 skipped on purpose.** The skipped tests cover bugs I found in the app and the Customer Information modal, which isn't built yet.
 
 ## See it run
 
@@ -41,7 +41,7 @@ The ones I'd fix first:
 3. Email and zip code formats aren't checked, in the form or the API.
 4. If the customer list fails to load, the page shows an empty table and no error.
 
-All 8 are listed in [tests/README.md](tests/README.md#bugs-and-spec-differences), and each one has a skipped `BUG:` test that will pass once it's fixed.
+All 9 are listed in [tests/README.md](tests/README.md#bugs-and-spec-differences), and each one has a skipped `BUG:` test that will pass once it's fixed.
 
 ## Running it yourself
 

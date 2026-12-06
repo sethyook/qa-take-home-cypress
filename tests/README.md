@@ -189,7 +189,8 @@ Skipped bugs: invalid email and zip should return 400, `GET /api/customers/{id}`
 5. `DELETE` returns `{ message: 'Customer deleted' }`, but the spec says it returns the deleted customer.
 6. Search matches the customer's id, which isn't shown anywhere. Typing "12" brings up customer 12 even when nothing visible in that row contains "12".
 7. The modal is titled "Add Customer", while the spec calls it the "New Customer" modal. Small, but worth confirming with product.
-8. Minor: the Add form sends `id: 0` in the POST body, and saving or closing any modal reloads the whole page.
+8. The app's `package-lock.json` is out of sync with its `package.json`, so a clean `npm ci` fails. I found this when CI first ran. The workflow installs the app with `npm install` to work around it.
+9. Minor: the Add form sends `id: 0` in the POST body, and saving or closing any modal reloads the whole page.
 
 ## If I had more time
 
