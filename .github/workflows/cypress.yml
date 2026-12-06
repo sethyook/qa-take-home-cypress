@@ -1,0 +1,54 @@
+name: Cypress tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  cypress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tests/package-lock.json
+
+      - name: Install app dependencies
+        run: npm ci
+
+      - name: Run Cypress (full suite)
+        uses: cypress-io/github-action@v6
+        with:
+          working-directory: tests
+          start: npm run dev --prefix ..
+          wait-on: 'http://localhost:5173, http://localhost:3000/api/customers'
+          wait-on-timeout: 60
+          # The action runs `cypress run` itself (same as `npm test`), which lets it
+          # publish a results table on the run's summary page for reviewers.
+          publish-summary: true
+          summary-title: Cypress results
+
+      - name: Upload HTML test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-html-report
+          path: tests/test-results/report/index.html
+          if-no-files-found: ignore
+
+      - name: Upload screenshots and logs of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-failures
+          path: |
+            tests/test-results/screenshots
+            tests/test-results/logs
+          if-no-files-found: ignore
